@@ -22,6 +22,8 @@ danceStudio/
 ├── .env
 ├── db/
 │ └── init.sql # Initial PostgreSQL schema
+├── docs/
+│ └── decisions.md
 ├── backend/
 │ ├── Dockerfile
 │ ├── src/
@@ -74,6 +76,7 @@ danceStudio/
 | Method | Endpoint                      | Auth | Description                              |
 | ------ | ----------------------------- | ---- | ---------------------------------------- |
 | POST   | `/auth/login`                 | ❌   | Login                                    |
+| POST   | `/auth/logout`                | ❌   | Logout                                   |
 | POST   | `/users`                      | ❌   | Register user (starts inactive)          |
 | PATCH  | `/users/me/password`          | ✅   | Change password (deactivates account)    |
 | PATCH  | `/users/me/payment`           | ✅   | Update payment date and classes paid     |
@@ -154,7 +157,7 @@ FRONTEND_PORT=8080
 - **Strict TypeScript** in both backend and frontend.
 - **Feature-first organization, not layer-first.** Each feature has its router, controller, service, and model in the same folder.
 - **Sequelize** for ORM — avoid raw SQL queries unless strongly justified.
-- **JWT** in `Authorization: Bearer <token>` header.
+- **JWT** in httpOnly cookie.
 - **RESTful endpoints** following `/resource/:id/subresource` pattern.
 - **Commits in English**, short and descriptive.
 

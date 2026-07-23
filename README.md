@@ -18,14 +18,16 @@ A class registration system for dance studios. Students can register, log their 
 
 ## Tech Stack & Architecture
 
-This project is structured as microservices, each with its own Dockerfile and managed via a single `docker-compose.yml`.
+This project is structured as three Docker services (database, backend, frontend), each with its own Dockerfile and managed via a single `docker-compose.yml`.
 
 ```
-danceClassRegistration/
+danceStudio/
 ├── docker-compose.yml
 ├── .env
 ├── db/
 │   └── init.sql
+├── docs/
+│   └── decisions.md
 ├── backend/
 │   ├── Dockerfile
 │   ├── src/
@@ -92,8 +94,8 @@ Requires: [Docker](https://www.docker.com/) and [Docker Compose](https://docs.do
 
 ```bash
 # Clone the repository
-git clone https://github.com/juancarlosSH/danceClassRegistration.git
-cd danceClassRegistration
+git clone https://github.com/juancarlosSH/danceStudio.git
+cd danceStudio
 
 # Create the .env file
 cp .env.example .env  # or create it manually
@@ -176,6 +178,7 @@ docker exec -it dance_db psql -U dance_user -d dance_registration -c \
 | Method | Endpoint                        | Auth | Description                           |
 | ------ | ------------------------------- | ---- | ------------------------------------- |
 | POST   | `/auth/login`                   | ❌   | Login                                 |
+| POST   | `/auth/logout`                  | ❌   | Logout                                |
 | POST   | `/users`                        | ❌   | Register user                         |
 | PATCH  | `/users/me/password`            | ✅   | Update password (deactivates account) |
 | PATCH  | `/users/me/payment`             | ✅   | Update payment date and classes paid  |
